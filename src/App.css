@@ -58,6 +58,20 @@ body {
   background: rgba(255, 255, 255, 0.1);
 }
 
+.navbar .cart-button {
+  background: rgba(34, 197, 94, 0.3);
+  color: #22c55e;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.navbar .cart-button:hover {
+  background: rgba(34, 197, 94, 0.6);
+}
+
 .sidebar {
   grid-area: sidebar;
   background: rgba(0, 0, 0, 0.9);
@@ -73,7 +87,6 @@ body {
 
 .sidebar ul {
   list-style: none;
-
 }
 
 .sidebar li {
@@ -130,7 +143,7 @@ body {
 
 .games-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.5rem;
   padding: 1rem 0;
 }
@@ -138,11 +151,16 @@ body {
 .game-card {
   background: rgba(255, 255, 255, 0.1);
   padding: 1.5rem;
-  border-radius: 10px;
+  border-radius: 12px;
   cursor: pointer;
   transition: all 0.3s;
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  height: 200px; /* Fixed height for consistency */
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 70px; /* Space for buttons */
 }
 
 .game-card:hover {
@@ -150,14 +168,237 @@ body {
   box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
 }
 
-.game-meta {
-  margin-top: 0.5rem;
+.game-card-top {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.game-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.game-card p {
   font-size: 0.9rem;
   color: #ccc;
+  margin-bottom: 8px;
+}
+
+.game-meta {
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: #aaa;
+  display: flex;
+  gap: 8px;
 }
 
 .game-meta span {
-  margin-right: 1rem;
+  margin-right: 0;
+}
+
+/* 👇 PERFECT BOTTOM RIGHT BUTTONS */
+.game-card-buttons {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.cart-btn, .favorite-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Cart Button */
+.cart-btn {
+  background: rgba(34, 197, 94, 0.25);
+  color: #22c55e;
+  order: 1;
+}
+
+.cart-btn:hover {
+  background: rgba(34, 197, 94, 0.5);
+  transform: scale(1.1);
+}
+
+.cart-btn.active {
+  background: rgba(34, 197, 94, 0.8);
+  color: white;
+}
+
+/* Favorite Button */
+.favorite-btn {
+  background: rgba(239, 68, 68, 0.25);
+  color: #ef4444;
+  order: 2;
+}
+
+.favorite-btn:hover {
+  background: rgba(239, 68, 68, 0.5);
+  transform: scale(1.1);
+}
+
+.favorite-btn.active {
+  background: rgba(239, 68, 68, 0.8);
+  color: white;
+}
+
+/* Modal Styles (add these too) */
+.cart-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.cart-modal {
+  background: rgba(255, 255, 255, 0.95);
+  color: black;
+  padding: 2rem;
+  border-radius: 15px;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  width: 90%;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #eee;
+}
+
+.cart-header button {
+  background: #ff4757;
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.cart-items {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 1.5rem;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-item img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.cart-item div {
+  flex: 1;
+}
+
+.cart-item button {
+  background: #ff4757;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.cart-footer {
+  border-top: 2px solid #00ff88;
+  padding-top: 1rem;
+}
+
+.cart-footer p {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.cart-footer div {
+  display: flex;
+  gap: 1rem;
+}
+
+.cart-footer button {
+  flex: 1;
+  padding: 0.8rem;
+  border-radius: 25px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cart-footer button:nth-child(1) {
+  background: #6c757d;
+  color: white;
+}
+
+.cart-footer button:nth-child(2) {
+  background: linear-gradient(45deg, #00ff88, #00cc6a);
+  color: black;
+}
+
+.view-toggle {
+  margin: 1rem 0;
+  border-top: 1px solid #444;
+  padding-top: 1rem;
+}
+
+.app-wrapper {
+  min-height: 100vh;
+  position: relative;
+  background: radial-gradient(circle at center, #0a0a1a 0%, #000 100%);
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+#tsparticles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
 }
 
 .game-details-overlay {
@@ -197,23 +438,4 @@ body {
 
 .game-details button:hover {
   transform: scale(1.05);
-}
-
-.app-wrapper {
-  min-height: 100vh;
-  position: relative;
-  background: radial-gradient(circle at center, #0a0a1a 0%, #000 100%);
-  padding: 2rem;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-#tsparticles {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vh;
-  height: 100vh;
-  z-index: 0;
 }

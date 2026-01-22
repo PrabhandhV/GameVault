@@ -1,6 +1,6 @@
 import { genres } from '../data/games.js'
 
-const Sidebar = ({ selectedGenre, onGenreSelect }) => {
+const Sidebar = ({ selectedGenre, onGenreSelect, view, favoriteCount, onViewChange }) => {
   return (
     <aside className="sidebar">
       <h2>Genres</h2>
@@ -12,6 +12,22 @@ const Sidebar = ({ selectedGenre, onGenreSelect }) => {
           {genre}
         </div>
       ))}
+
+      <div className="view-toggle">
+        <div
+          className={`genre-item ${view === 'all' ? 'active' : ''}`}
+          onClick={() => onViewChange('all')}
+        >
+          All Games
+        </div>
+        <div
+          className={`genre-item ${view === 'favorites' ? 'active' : ''}`}
+          onClick={() => onViewChange('favorites')}
+        >
+          My Vault ({favoriteCount})
+        </div>
+      </div>
+
       <div className="sidebar-bottom">
         <a href="#acount">Account</a>
         <a href="#cart">Cart</a>  

@@ -1,10 +1,11 @@
 import Particles from 'react-tsparticles';
+import { useCallback } from "react";
 import { loadFull } from "tsparticles";
 
 const Background = () => {
-  const particlesInit = async (main) => {
-    await loadFull(main);
-  };
+  const particlesInit = useCallback(async (engine) => {
+    await loadFull(engine);
+  }, []);
 
   return (
     <Particles 
